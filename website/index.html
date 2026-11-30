@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnSpace – Digital Learning System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top navigation bar -->
+  <header class="nav">
+    <a href="#" class="logo">LearnSpace</a>
+    <nav>
+      <a href="#courses">Courses</a>
+      <a href="#progress">My progress</a>
+      <a href="#quiz">Quick quiz</a>
+    </nav>
+  </header>
+
+  <!-- Hero: the chalkboard -->
+  <section class="board">
+    <h1>Learn one small thing today.</h1>
+    <p>Short lessons in cloud, coding and computer basics. Pick a course, finish a lesson, mark it done.</p>
+    <a href="#courses" class="btn">Browse courses</a>
+  </section>
+
+  <!-- Courses list (filled by script.js) -->
+  <section id="courses" class="section">
+    <h2>Courses</h2>
+    <div class="filters">
+      <button class="chip active" data-filter="all">All</button>
+      <button class="chip" data-filter="Cloud">Cloud</button>
+      <button class="chip" data-filter="Coding">Coding</button>
+      <button class="chip" data-filter="Basics">Basics</button>
+    </div>
+    <div id="course-list" class="course-list"></div>
+  </section>
+
+  <!-- Progress -->
+  <section id="progress" class="section">
+    <h2>My progress</h2>
+    <p id="progress-text">You have finished 0 of 0 courses.</p>
+    <div class="bar"><div id="progress-fill" class="fill"></div></div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="section">
+    <h2>Quick quiz</h2>
+    <p id="quiz-question"></p>
+    <div id="quiz-options" class="quiz-options"></div>
+    <p id="quiz-result" class="quiz-result"></p>
+  </section>
+
+  <footer class="footer">
+    LearnSpace · Cloud engineering training project · Served by Nginx inside Docker, deployed by Jenkins<br>
+    <span class="version">Version: Build #__BUILD__ · Deployed __DATE__</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

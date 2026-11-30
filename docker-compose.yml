@@ -1,0 +1,16 @@
+# Starts Jenkins on your laptop with one command:  docker compose up -d --build
+services:
+  jenkins:
+    build: ./jenkins
+    container_name: jenkins
+    # root user so Jenkins can use the Docker socket (fine for a local project)
+    user: root
+    ports:
+      - "8080:8080"      # Jenkins web page -> http://localhost:8080
+    volumes:
+      - jenkins_home:/var/jenkins_home                 # keeps Jenkins settings and jobs
+      - /var/run/docker.sock:/var/run/docker.sock      # lets Jenkins use your laptop's Docker
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
