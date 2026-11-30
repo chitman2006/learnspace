@@ -6,10 +6,15 @@ pipeline {
         pollSCM('* * * * *')
     }
 
+    // Run only one build at a time, so two builds never fight over the same containers
+    options {
+        disableConcurrentBuilds()
+    }
+
     environment {
         IMAGE_NAME     = 'learnspace'
         CONTAINER_NAME = 'learnspace-app'
-        TEST_CONTAINER = 'learnspace-test'
+        TEST_CONTAINER = "learnspace-test-${env.BUILD_NUMBER}"   // unique name per build
         APP_PORT       = '8000'      // website -> http://localhost:8000
     }
 
